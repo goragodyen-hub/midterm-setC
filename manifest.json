@@ -1,0 +1,25 @@
+{
+  "name": "English Study Hub (Set C)",
+  "short_name": "Eng Set C",
+  "description": "บทเรียนและแบบฝึกหัดภาษาอังกฤษพื้นฐาน 20 ข้อ (Set C ฉบับเข้าใจง่าย)",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF8FD",
+  "theme_color": "#9B98F4",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

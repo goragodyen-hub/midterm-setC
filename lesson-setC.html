@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>บทเรียนภาษาอังกฤษพื้นฐาน (Set C — เข้าใจง่าย)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Pastel Lavender Claymorphism Theme */
+    :root {
+      --outer-bg: linear-gradient(135deg, #9B98F4 0%, #B4A7FA 100%);
+      --shell-bg: #FAF8FD;
+      --bg-card: #FFFFFF;
+      --sky-soft: #E5F2FF;
+      --sky-accent: #4DA3FF;
+      --mint-soft: #E3FAEF;
+      --mint-accent: #1F9D63;
+      --butter-soft: #FFF6DC;
+      --butter-accent: #C98512;
+      --peach-soft: #FFEAF2;
+      --peach-accent: #E86396;
+      --text-main: #231F42;
+      --text-muted: #6E6A8A;
+      --border: #EFEBF8;
+      --shadow: 0 8px 24px rgba(120, 110, 190, 0.09), inset 0 2px 4px rgba(255, 255, 255, 0.75);
+      --shadow-btn: 0 8px 18px rgba(128, 96, 235, 0.32), inset 0 2px 3px rgba(255, 255, 255, 0.45), inset 0 -3px 5px rgba(90, 58, 195, 0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Prompt', 'Nunito', sans-serif;
+      background: var(--outer-bg);
+      color: var(--text-main);
+      line-height: 1.75;
+      padding: 22px 14px 40px;
+      font-size: 16px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 940px;
+      margin: 0 auto;
+      background: var(--shell-bg);
+      border-radius: 30px;
+      padding: 26px 28px 34px;
+      box-shadow: 0 24px 60px rgba(68, 56, 150, 0.22);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      text-decoration: none;
+      background: #FFFFFF;
+      color: #5B5BD6;
+      border: 1.5px solid var(--border);
+      padding: 0.55rem 1.2rem;
+      border-radius: 9999px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s;
+    }
+
+    .pill-btn:hover { transform: translateY(-2px); }
+
+    .pill-btn.primary {
+      background: linear-gradient(135deg, #9C7CF8 0%, #7C5CE8 100%);
+      color: #FFFFFF;
+      border: none;
+      box-shadow: var(--shadow-btn);
+    }
+
+    header {
+      background: linear-gradient(125deg, #FCE3F2 0%, #FFE8D9 52%, #F5E6FF 100%);
+      border-radius: 24px;
+      padding: 1.9rem 1.5rem;
+      text-align: center;
+      margin-bottom: 1.65rem;
+      box-shadow: var(--shadow);
+    }
+
+    .tag-pill {
+      display: inline-block;
+      background: #FFFFFF;
+      color: #E86396;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.25rem 0.95rem;
+      border-radius: 9999px;
+      margin-bottom: 0.6rem;
+      box-shadow: 0 3px 10px rgba(232, 99, 150, 0.14);
+    }
+
+    header h1 {
+      font-size: clamp(1.5rem, 3vw, 1.95rem);
+      color: var(--text-main);
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .lesson-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 1.55rem 1.7rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow);
+    }
+
+    .lesson-head {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px dashed var(--border);
+    }
+
+    .step-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      background: #4DA3FF;
+      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.45);
+      flex-shrink: 0;
+    }
+
+    .lesson-card.mint .step-num { background: #3CD099; }
+    .lesson-card.butter .step-num { background: #FFC444; }
+    .lesson-card.peach .step-num { background: #FF7EB3; }
+
+    .lesson-head h2 { font-size: 1.22rem; font-weight: 700; }
+    .lesson-head p { font-size: 0.88rem; color: var(--text-muted); }
+
+    .formula-box {
+      background: var(--sky-soft);
+      border-left: 5px solid var(--sky-accent);
+      border-radius: 16px;
+      padding: 0.95rem 1.2rem;
+      margin: 0.85rem 0 1.1rem;
+      font-size: 0.98rem;
+    }
+
+    .lesson-card.mint .formula-box { background: var(--mint-soft); border-left-color: #3CD099; }
+    .lesson-card.butter .formula-box { background: var(--butter-soft); border-left-color: #FFC444; }
+    .lesson-card.peach .formula-box { background: var(--peach-soft); border-left-color: #FF7EB3; }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 0.85rem;
+      margin: 0.9rem 0;
+    }
+
+    .mini-box {
+      background: var(--sky-soft);
+      border-radius: 16px;
+      padding: 0.9rem 1rem;
+      text-align: center;
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.65);
+    }
+
+    .lesson-card.mint .mini-box { background: var(--mint-soft); }
+    .lesson-card.butter .mini-box { background: var(--butter-soft); }
+    .lesson-card.peach .mini-box { background: var(--peach-soft); }
+
+    .mini-box .big {
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: #2B7CD3;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .lesson-card.mint .mini-box .big { color: #1F9D63; }
+    .lesson-card.butter .mini-box .big { color: #C98512; }
+    .lesson-card.peach .mini-box .big { color: #D4427B; }
+
+    .example-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-top: 0.75rem;
+    }
+
+    .example-list li {
+      background: #FAF8FD;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 0.78rem 1rem;
+    }
+
+    .en {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text-main);
+    }
+
+    .th {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .hl-blue { background: #DCEEFF; color: #2B7CD3; padding: 0.08rem 0.45rem; border-radius: 8px; font-weight: 700; }
+    .hl-green { background: #DCF7E8; color: #1F9D63; padding: 0.08rem 0.45rem; border-radius: 8px; font-weight: 700; }
+    .hl-yellow { background: #FFF1CC; color: #C98512; padding: 0.08rem 0.45rem; border-radius: 8px; font-weight: 700; }
+    .hl-red { background: #FFE0EC; color: #D4427B; padding: 0.08rem 0.45rem; border-radius: 8px; font-weight: 700; }
+
+    .tip-note {
+      margin-top: 0.9rem;
+      padding: 0.9rem 1.1rem;
+      background: linear-gradient(90deg, #EDE4FF 0%, #E0E4FF 100%);
+      border-radius: 16px;
+      font-size: 0.93rem;
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 12px 8px 28px; }
+      .container { padding: 18px 16px; border-radius: 22px; }
+    }
+
+    @page { size: A4; margin: 12mm; }
+    @media print {
+      body { background: #FFFFFF !important; padding: 0 !important; font-size: 10.5pt; }
+      .container { background: #FFFFFF !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; }
+      .top-bar { display: none !important; }
+      header, .lesson-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="top-bar">
+    <a href="index.html" class="pill-btn">🏠 กลับหน้า Home</a>
+    <button type="button" class="pill-btn primary" onclick="window.print()">🖨️ พิมพ์ / บันทึก PDF</button>
+  </div>
+
+  <header>
+    <span class="tag-pill">Set C • ฉบับพื้นฐานเข้าใจง่าย</span>
+    <h1>คู่มือเรียนภาษาอังกฤษ 4 เรื่องง่ายๆ</h1>
+    <p>อธิบายสั้นๆ ไม่ซับซ้อน มีคำแปลไทยทุกข้อ อ่านจบแล้วลองทำแบบฝึกหัด 20 ข้อได้เลย!</p>
+  </header>
+
+  <!-- LESSON 1 -->
+  <section class="lesson-card">
+    <div class="lesson-head">
+      <div class="step-num">1</div>
+      <div>
+        <h2>คำสรรพนามแทนใคร? &amp; วิธีเดาศัพท์ง่ายๆ</h2>
+        <p>จำแค่ 4 คำหลักที่ใช้บ่อยที่สุดในข้อสอบ</p>
+      </div>
+    </div>
+
+    <div class="mini-grid">
+      <div class="mini-box">
+        <span class="big">he / him</span>
+        ใช้แทน <strong>ผู้ชาย 1 คน</strong><br><small>(เช่น Tom, dad, a boy)</small>
+      </div>
+      <div class="mini-box">
+        <span class="big">she / her</span>
+        ใช้แทน <strong>ผู้หญิง 1 คน</strong><br><small>(เช่น Anna, mom, a girl)</small>
+      </div>
+      <div class="mini-box">
+        <span class="big">it</span>
+        ใช้แทน <strong>สัตว์ หรือ สิ่งของ 1 อย่าง</strong><br><small>(เช่น a dog, a bag)</small>
+      </div>
+      <div class="mini-box">
+        <span class="big">they / them</span>
+        ใช้แทน <strong>หลายคน หรือ หลายอย่าง</strong><br><small>(2 อย่างขึ้นไป)</small>
+      </div>
+    </div>
+
+    <div class="formula-box">
+      💡 <strong>วิธีเดาคำศัพท์จากประโยค:</strong> ไม่ต้องแปลทุกคำ! ให้มองหาคำง่ายๆ ที่อยู่ข้างๆ กันเพื่อเดาความหมาย
+    </div>
+
+    <ul class="example-list">
+      <li>
+        <span class="en">Tom has a puppy. <span class="hl-blue">It</span> is very cute.</span>
+        <span class="th">ทอมมีลูกหมา 1 ตัว <strong>มัน (It)</strong> น่ารักมาก → <strong>It</strong> แทน <em>a puppy</em></span>
+      </li>
+      <li>
+        <span class="en">The box is very <span class="hl-blue">heavy</span>. I cannot lift it.</span>
+        <span class="th">เห็นคำว่า <em>cannot lift it (ยกไม่ไหว)</em> → เดาได้ทันทีว่า <strong>heavy</strong> แปลว่า <strong>หนัก</strong></span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- LESSON 2 -->
+  <section class="lesson-card mint">
+    <div class="lesson-head">
+      <div class="step-num">2</div>
+      <div>
+        <h2>การใช้ because (เพราะว่า) กับ so (ดังนั้น)</h2>
+        <p>แยกแค่ 2 อย่าง: อะไรคือ "เหตุ" และอะไรคือ "ผล"</p>
+      </div>
+    </div>
+
+    <div class="mini-grid">
+      <div class="mini-box">
+        <span class="big">because</span>
+        แปลว่า <strong>"เพราะว่า"</strong><br>ข้างหลังเป็น <strong>สาเหตุ (ทำไม?)</strong>
+      </div>
+      <div class="mini-box">
+        <span class="big">, so</span>
+        แปลว่า <strong>"ดังนั้น"</strong><br>ข้างหลังเป็น <strong>ผลที่ตามมา</strong><br><small>(มีลูกน้ำ <code>,</code> อยู่ข้างหน้า)</small>
+      </div>
+    </div>
+
+    <ul class="example-list">
+      <li>
+        <span class="en">I stayed home <span class="hl-green">because</span> it rained.</span>
+        <span class="th">ฉันอยู่บ้าน <strong>เพราะว่า</strong> ฝนตก (ฝนตก = สาเหตุ)</span>
+      </li>
+      <li>
+        <span class="en">It rained<span class="hl-green">, so</span> I stayed home.</span>
+        <span class="th">ฝนตก <strong>ดังนั้น</strong> ฉันจึงอยู่บ้าน (อยู่บ้าน = ผลที่ตามมา)</span>
+      </li>
+    </ul>
+
+    <div class="tip-note">
+      🌟 <strong>แถมอีก 1 คำที่เจอบ่อย:</strong> <span class="hl-yellow">therefore</span> แปลว่า <strong>"ดังนั้น"</strong> เหมือน <strong>so</strong> เลยครับ แต่มักมีเครื่องหมาย <strong><code>;</code></strong> หรือ <strong><code>.</code></strong> อยู่ข้างหน้า และมี <strong><code>,</code></strong> อยู่ข้างหลัง<br>
+      <em>ตัวอย่าง:</em> <span class="en">It was cold; <strong>therefore,</strong> I wore a coat.</span> (อากาศหนาว ดังนั้น ฉันจึงใส่เสื้อโค้ต)
+    </div>
+  </section>
+
+  <!-- LESSON 3 -->
+  <section class="lesson-card butter">
+    <div class="lesson-head">
+      <div class="step-num">3</div>
+      <div>
+        <h2>เมื่อไหร่ต้องใช้ "ตัวพิมพ์ใหญ่" (Capital Letters)</h2>
+        <p>จำง่ายๆ แค่ 4 ข้อนี้ ทำข้อสอบได้แน่นอน</p>
+      </div>
+    </div>
+
+    <div class="mini-grid">
+      <div class="mini-box">
+        <span class="big">1. ตัวแรกสุด</span>
+        ขึ้นต้นประโยคใหม่<br>ต้องตัวใหญ่เสมอ
+      </div>
+      <div class="mini-box">
+        <span class="big">2. คำว่า I</span>
+        คำว่า <strong>I</strong> (ฉัน)<br>ตัวใหญ่ทุกที่ในประโยค
+      </div>
+      <div class="mini-box">
+        <span class="big">3. ชื่อเฉพาะ</span>
+        ชื่อคน ประเทศ เมือง วัน<br><small>Tom, Thailand, Monday</small>
+      </div>
+      <div class="mini-box">
+        <span class="big">4. ชื่อเรื่อง</span>
+        คำสำคัญตัวใหญ่<br><small>คำเล็กตรงกลางตัวเล็ก (a, the, of, and)</small>
+      </div>
+    </div>
+
+    <ul class="example-list">
+      <li>
+        <span class="en"><span class="hl-yellow">M</span>y friend <span class="hl-yellow">L</span>isa lives in <span class="hl-yellow">B</span>angkok.</span>
+        <span class="th">ขึ้นต้นประโยค (M) + ชื่อคน (L) + ชื่อเมือง (B) ต้องเป็นตัวพิมพ์ใหญ่</span>
+      </li>
+      <li>
+        <span class="en"><span class="hl-yellow">T</span>he <span class="hl-yellow">B</span>oy and the <span class="hl-yellow">D</span>og</span>
+        <span class="th">ชื่อเรื่อง: คำสำคัญตัวใหญ่ ส่วนคำสั้นๆ ตรงกลาง (<code>and</code>, <code>the</code>) ใช้ตัวเล็ก</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- LESSON 4 -->
+  <section class="lesson-card peach">
+    <div class="lesson-head">
+      <div class="step-num">4</div>
+      <div>
+        <h2>เครื่องหมายวรรคตอนพื้นฐาน (<code>.</code> &nbsp; <code>?</code> &nbsp; <code>!</code> &nbsp; <code>,</code>)</h2>
+        <p>ดูให้เป็นว่าประโยคแบบไหนปิดท้ายด้วยเครื่องหมายอะไร</p>
+      </div>
+    </div>
+
+    <div class="mini-grid">
+      <div class="mini-box">
+        <span class="big">.</span>
+        <strong>จุด (Full stop)</strong><br>ใช้จบประโยคบอกเล่าธรรมดา
+      </div>
+      <div class="mini-box">
+        <span class="big">?</span>
+        <strong>เครื่องหมายคำถาม</strong><br>ใช้เมื่อถาม (What, Where, Do, Is...)
+      </div>
+      <div class="mini-box">
+        <span class="big">!</span>
+        <strong>เครื่องหมายตกใจ</strong><br>ใช้เมื่อดีใจ/ตกใจ (Wow!, Help!)
+      </div>
+      <div class="mini-box">
+        <span class="big">,</span>
+        <strong>ลูกน้ำ (Comma)</strong><br>คั่นของ 3 อย่างขึ้นไป
+      </div>
+    </div>
+
+    <ul class="example-list">
+      <li>
+        <span class="en">Where do you live<span class="hl-red">?</span></span>
+        <span class="th">คุณอยู่ที่ไหน? (เป็นคำถาม → ใช้ <code>?</code>)</span>
+      </li>
+      <li>
+        <span class="en">What a cute cat<span class="hl-red">!</span></span>
+        <span class="th">แมวน่ารักจังเลย! (อุทาน/ชม → ใช้ <code>!</code>)</span>
+      </li>
+      <li>
+        <span class="en">I like apples<span class="hl-red">,</span> bananas<span class="hl-red">,</span> and mangoes.</span>
+        <span class="th">ฉันชอบแอปเปิล กล้วย และมะม่วง (ของ 3 อย่าง → ใช้ <code>,</code> คั่น)</span>
+      </li>
+    </ul>
+  </section>
+</div>
+</body>
+</html>

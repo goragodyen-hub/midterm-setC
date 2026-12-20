@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แบบฝึกหัดภาษาอังกฤษพื้นฐาน 20 ข้อ (Set C)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Pastel Lavender Claymorphism Theme */
+    :root {
+      --outer-bg: linear-gradient(135deg, #9B98F4 0%, #B4A7FA 100%);
+      --shell-bg: #FAF8FD;
+      --bg-card: #FFFFFF;
+      --sky-soft: #E5F2FF;
+      --sky-accent: #7C5CE8;
+      --mint-soft: #E3FAEF;
+      --mint-accent: #1F9D63;
+      --butter-soft: #FFF6DC;
+      --butter-accent: #C98512;
+      --rose-soft: #FFEAF2;
+      --rose-accent: #E86396;
+      --text-main: #231F42;
+      --text-muted: #6E6A8A;
+      --border: #EFEBF8;
+      --shadow: 0 8px 24px rgba(120, 110, 190, 0.09), inset 0 2px 4px rgba(255, 255, 255, 0.75);
+      --shadow-btn: 0 8px 18px rgba(128, 96, 235, 0.32), inset 0 2px 3px rgba(255, 255, 255, 0.45), inset 0 -3px 5px rgba(90, 58, 195, 0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Prompt', 'Nunito', sans-serif;
+      background: var(--outer-bg);
+      color: var(--text-main);
+      line-height: 1.7;
+      padding: 22px 14px 44px;
+      font-size: 16px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--shell-bg);
+      border-radius: 30px;
+      padding: 26px 28px 36px;
+      box-shadow: 0 24px 60px rgba(68, 56, 150, 0.22);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      text-decoration: none;
+      background: #FFFFFF;
+      color: #5B5BD6;
+      border: 1.5px solid var(--border);
+      padding: 0.55rem 1.2rem;
+      border-radius: 9999px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s;
+    }
+
+    .pill-btn:hover { transform: translateY(-2px); }
+
+    header {
+      background: linear-gradient(125deg, #FCE3F2 0%, #FFE8D9 52%, #F5E6FF 100%);
+      border-radius: 24px;
+      padding: 1.85rem 1.5rem;
+      text-align: center;
+      margin-bottom: 1.65rem;
+      box-shadow: var(--shadow);
+    }
+
+    .tag-pill {
+      display: inline-block;
+      background: #FFFFFF;
+      color: #E86396;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.25rem 0.95rem;
+      border-radius: 9999px;
+      margin-bottom: 0.6rem;
+      box-shadow: 0 3px 10px rgba(232, 99, 150, 0.14);
+    }
+
+    header h1 { font-size: clamp(1.45rem, 3vw, 1.9rem); margin-bottom: 0.35rem; }
+    header p { color: var(--text-muted); font-size: 0.95rem; }
+
+    .print-student-line { display: none; }
+
+    .part-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 2rem 0 0.75rem;
+      padding: 0.75rem 1.2rem;
+      background: linear-gradient(90deg, #EDE4FF 0%, #E0E4FF 100%);
+      border-left: 5px solid #7C5CE8;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .part-desc {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 1rem;
+      padding-left: 0.25rem;
+    }
+
+    .reading-box {
+      background: var(--mint-soft);
+      border-radius: 20px;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.2rem;
+      font-size: 1.02rem;
+      box-shadow: var(--shadow);
+    }
+
+    .reading-box h3 {
+      color: var(--mint-accent);
+      margin-bottom: 0.5rem;
+      font-size: 1.12rem;
+    }
+
+    .question-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .question-card.is-correct { border-color: #3CD099; background: #F1FBF6; }
+    .question-card.is-incorrect { border-color: #F582AE; background: #FFF5F8; }
+
+    .q-text { font-weight: 600; font-size: 1.02rem; margin-bottom: 0.75rem; }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.55rem;
+    }
+
+    label.option {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.68rem 0.95rem;
+      background: #FAF8FD;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-size: 0.95rem;
+    }
+
+    label.option:hover { border-color: #9C7CF8; background: #F3EEFF; }
+    label.option:has(input:checked) {
+      border-color: #7C5CE8;
+      background: #EDE4FF;
+      font-weight: 600;
+    }
+
+    input[type="radio"] { accent-color: #7C5CE8; transform: scale(1.15); }
+
+    .inline-input {
+      padding: 0.38rem 0.75rem;
+      border: 2px solid #9C7CF8;
+      border-radius: 12px;
+      font-family: 'Nunito', 'Prompt', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      width: 145px;
+      text-align: center;
+      outline: none;
+      margin: 0 0.25rem;
+      background: #FAF8FD;
+    }
+
+    .explanation {
+      display: none;
+      margin-top: 0.85rem;
+      padding: 0.75rem 1rem;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      background: #FAF8FD;
+      border-left: 4px solid #7C5CE8;
+    }
+
+    .question-card.is-correct .explanation { border-left-color: #3CD099; }
+    .question-card.is-incorrect .explanation { border-left-color: #E86396; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin: 2rem 0 1rem;
+    }
+
+    .action-btn {
+      padding: 0.9rem 2.2rem;
+      border: none;
+      border-radius: 9999px;
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .action-btn:hover { transform: translateY(-2px); }
+    #submit-btn { background: linear-gradient(135deg, #9C7CF8 0%, #7C5CE8 100%); color: #FFFFFF; box-shadow: var(--shadow-btn); }
+    #reset-btn { background: #FFFFFF; color: var(--text-main); border: 1.5px solid var(--border); box-shadow: var(--shadow); }
+
+    #result-banner {
+      display: none;
+      text-align: center;
+      padding: 1.6rem 1.4rem;
+      background: #FFFFFF;
+      border: 3px solid #3CD099;
+      border-radius: 24px;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    #result-banner h2 { font-size: 1.6rem; color: #1F9D63; margin-bottom: 0.35rem; }
+
+    @media (max-width: 640px) {
+      body { padding: 12px 8px 28px; }
+      .container { padding: 18px 16px; border-radius: 22px; }
+    }
+
+    @page { size: A4; margin: 12mm; }
+    @media print {
+      body { background: #FFFFFF !important; padding: 0 !important; font-size: 10.5pt; line-height: 1.45; }
+      .container { background: #FFFFFF !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; }
+      .top-bar, .actions, #result-banner { display: none !important; }
+      .print-student-line { display: block !important; margin-top: 0.5rem; font-size: 0.92rem; }
+      header, .reading-box, .question-card, .part-title { box-shadow: none !important; background: #FFFFFF !important; border: 1px solid #cbd5e1 !important; border-radius: 8px !important; }
+      .part-title { background: #f1f5f9 !important; border-left: 4px solid #334155 !important; break-after: avoid; }
+      .question-card, .reading-box { break-inside: avoid; padding: 0.7rem 0.9rem !important; margin-bottom: 0.55rem !important; }
+      label.option { background: #FFFFFF !important; padding: 0.35rem 0.6rem !important; border-radius: 6px !important; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="top-bar">
+    <a href="index.html" class="pill-btn">🏠 กลับหน้า Home</a>
+    <a href="lesson-setC.html" class="pill-btn">📖 กลับไปอ่านบทเรียน</a>
+  </div>
+
+  <header>
+    <span class="tag-pill">Set C • แบบฝึกหัดพื้นฐาน 20 ข้อ</span>
+    <h1>แบบทดสอบภาษาอังกฤษ (ฉบับเข้าใจง่าย)</h1>
+    <p>ค่อยๆ อ่านทีละข้อนะครับ ไม่ยาว ไม่ซับซ้อน ทำเสร็จกดตรวจคะแนนได้ทันที!</p>
+    <p class="print-student-line">ชื่อ................................................................. ชั้น............ เลขที่............</p>
+  </header>
+
+  <div id="result-banner">
+    <h2 id="score-text">คะแนนของคุณ: 0 / 20</h2>
+    <p id="score-feedback"></p>
+  </div>
+
+  <form id="quiz-form">
+
+    <!-- PART 1 -->
+    <h2 class="part-title">ตอนที่ 1: เดาศัพท์ง่ายๆ &amp; สรรพนามแทนใคร? (ข้อ 1–5)</h2>
+    <p class="part-desc">เลือกคำตอบที่ถูกต้องที่สุดจากประโยคสั้นๆ</p>
+
+    <div class="question-card" data-type="mcq" data-answer="B" data-exp="เห็นคำว่า 'want to drink water' (อยากดื่มน้ำ) → แสดงว่า thirsty แปลว่า กระหายน้ำ / หิวน้ำ">
+      <div class="q-text">1. I am very <u>thirsty</u>. I want to drink some cold water. คำว่า <u>thirsty</u> แปลว่าอะไร?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q1" value="A"> A. ง่วงนอน</label>
+        <label class="option"><input type="radio" name="q1" value="B"> B. หิวน้ำ / กระหายน้ำ</label>
+        <label class="option"><input type="radio" name="q1" value="C"> C. หนาว</label>
+        <label class="option"><input type="radio" name="q1" value="D"> D. โกรธ</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="C" data-exp="เห็นคำว่า 'can fit in my hand' (วางบนฝ่ามือได้) → แสดงว่า tiny แปลว่า ตัวเล็กมาก">
+      <div class="q-text">2. The baby turtle is <u>tiny</u>. It can fit in my hand! คำว่า <u>tiny</u> แปลว่าอะไร?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q2" value="A"> A. ตัวใหญ่มาก</label>
+        <label class="option"><input type="radio" name="q2" value="B"> B. วิ่งเร็วมาก</label>
+        <label class="option"><input type="radio" name="q2" value="C"> C. ตัวเล็กมาก</label>
+        <label class="option"><input type="radio" name="q2" value="D"> D. เสียงดังมาก</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="A" data-exp="Anna เป็นผู้หญิง 1 คน จึงใช้คำว่า She แทน Anna">
+      <div class="q-text">3. "Anna likes drawing. <u>She</u> draws flowers every day." คำว่า <u>She</u> หมายถึงใคร?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q3" value="A"> A. Anna</label>
+        <label class="option"><input type="radio" name="q3" value="B"> B. flowers</label>
+        <label class="option"><input type="radio" name="q3" value="C"> C. every day</label>
+        <label class="option"><input type="radio" name="q3" value="D"> D. drawing</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="B" data-exp="a new bag เป็นสิ่งของ 1 อย่าง จึงใช้คำว่า It แทน a new bag">
+      <div class="q-text">4. "Ben bought a new bag. <u>It</u> is blue." คำว่า <u>It</u> หมายถึงอะไร?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q4" value="A"> A. Ben</label>
+        <label class="option"><input type="radio" name="q4" value="B"> B. a new bag</label>
+        <label class="option"><input type="radio" name="q4" value="C"> C. blue</label>
+        <label class="option"><input type="radio" name="q4" value="D"> D. a shop</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="D" data-exp="The boys เป็นหลายคน (พหูพจน์) จึงใช้คำว่า They แทน The boys">
+      <div class="q-text">5. "The boys are at the park. <u>They</u> are playing football." คำว่า <u>They</u> หมายถึงใคร?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q5" value="A"> A. the park</label>
+        <label class="option"><input type="radio" name="q5" value="B"> B. football</label>
+        <label class="option"><input type="radio" name="q5" value="C"> C. one boy</label>
+        <label class="option"><input type="radio" name="q5" value="D"> D. the boys</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <!-- PART 2 -->
+    <h2 class="part-title">ตอนที่ 2: อ่านเรื่องสั้น (ข้อ 6–9)</h2>
+    <p class="part-desc">อ่านเรื่องสั้น 5 บรรทัดนี้ แล้วตอบคำถาม 4 ข้อ</p>
+
+    <div class="reading-box">
+      <h3>🐶 My Pet Dog, Milo</h3>
+      <p>I have a friendly brown dog named Milo. He is three years old. Every morning, Milo runs in the garden and chases a red ball. His favourite food is boiled chicken. At night, he sleeps on a soft mat next to my bed.</p>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="C" data-exp="ประโยคแรกบอกว่า 'a friendly brown dog' แสดงว่า Milo มีสีน้ำตาล (Brown)">
+      <div class="q-text">6. What colour is Milo? (Milo มีสีอะไร?)</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q6" value="A"> A. Black (สีดำ)</label>
+        <label class="option"><input type="radio" name="q6" value="B"> B. White (สีขาว)</label>
+        <label class="option"><input type="radio" name="q6" value="C"> C. Brown (สีน้ำตาล)</label>
+        <label class="option"><input type="radio" name="q6" value="D"> D. Red (สีแดง)</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="B" data-exp="ประโยคที่ 2 บอกว่า 'He is three years old.' (อายุ 3 ขวบ)">
+      <div class="q-text">7. How old is Milo? (Milo อายุเท่าไหร่?)</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q7" value="A"> A. Two years old</label>
+        <label class="option"><input type="radio" name="q7" value="B"> B. Three years old</label>
+        <label class="option"><input type="radio" name="q7" value="C"> C. Four years old</label>
+        <label class="option"><input type="radio" name="q7" value="D"> D. Five years old</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="A" data-exp="ประโยคที่ 4 บอกว่า 'His favourite food is boiled chicken.' (ไก่ต้ม)">
+      <div class="q-text">8. What is Milo's favourite food? (อาหารโปรดของ Milo คืออะไร?)</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q8" value="A"> A. Boiled chicken</label>
+        <label class="option"><input type="radio" name="q8" value="B"> B. Fried fish</label>
+        <label class="option"><input type="radio" name="q8" value="C"> C. Sweet cake</label>
+        <label class="option"><input type="radio" name="q8" value="D"> D. Fresh apples</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="D" data-exp="ประโยคสุดท้ายบอกว่า 'he sleeps on a soft mat next to my bed.' (นอนบนเบาะนุ่มข้างเตียง)">
+      <div class="q-text">9. Where does Milo sleep at night? (ตอนกลางคืน Milo นอนที่ไหน?)</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q9" value="A"> A. In the garden</label>
+        <label class="option"><input type="radio" name="q9" value="B"> B. In the kitchen</label>
+        <label class="option"><input type="radio" name="q9" value="C"> C. Under the table</label>
+        <label class="option"><input type="radio" name="q9" value="D"> D. On a soft mat next to the bed</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <!-- PART 3 -->
+    <h2 class="part-title">ตอนที่ 3: การใช้ because / so / therefore (ข้อ 10–15)</h2>
+    <p class="part-desc">จำง่ายๆ: <strong>because</strong> = เพราะว่า (ตามด้วยเหตุ) | <strong>, so</strong> = ดังนั้น (ตามด้วยผล) | <strong>; therefore,</strong> = ดังนั้น</p>
+
+    <div class="question-card" data-type="mcq" data-answer="A" data-exp="ประโยคหลัง 'she was hungry' (เธอหิว) เป็นสาเหตุ จึงใช้ because (เพราะว่า)">
+      <div class="q-text">10. Mia ate a sandwich __________ she was hungry.</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q10" value="A"> A. because</label>
+        <label class="option"><input type="radio" name="q10" value="B"> B. so</label>
+        <label class="option"><input type="radio" name="q10" value="C"> C. therefore</label>
+        <label class="option"><input type="radio" name="q10" value="D"> D. but</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="B" data-exp="มีลูกน้ำ (,) ด้านหน้า และประโยคหลังเป็นผล (ฉันเลยเปิดพัดลม) จึงใช้ so (ดังนั้น)">
+      <div class="q-text">11. The room was hot, __________ I turned on the fan.</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q11" value="A"> A. because</label>
+        <label class="option"><input type="radio" name="q11" value="B"> B. so</label>
+        <label class="option"><input type="radio" name="q11" value="C"> C. therefore</label>
+        <label class="option"><input type="radio" name="q11" value="D"> D. or</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="C" data-exp="มีเครื่องหมาย ';' ด้านหน้า และ ',' ด้านหลัง เป็นเอกลักษณ์ของ therefore">
+      <div class="q-text">12. It started to rain; __________, we went inside the house.</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q12" value="A"> A. because</label>
+        <label class="option"><input type="radio" name="q12" value="B"> B. so</label>
+        <label class="option"><input type="radio" name="q12" value="C"> C. therefore</label>
+        <label class="option"><input type="radio" name="q12" value="D"> D. and</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="A" data-exp="ประโยคหลัง 'he was sick' (เขาไม่สบาย) เป็นสาเหตุที่ไม่ได้ไปโรงเรียน จึงใช้ because">
+      <div class="q-text">13. Sam did not go to school __________ he was sick.</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q13" value="A"> A. because</label>
+        <label class="option"><input type="radio" name="q13" value="B"> B. so</label>
+        <label class="option"><input type="radio" name="q13" value="C"> C. therefore</label>
+        <label class="option"><input type="radio" name="q13" value="D"> D. or</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="fill" data-answer="so" data-exp="มีลูกน้ำ (,) ข้างหน้า และประโยคหลังเป็นผล (เราจึงไปนอนเร็ว) → พิมพ์ so">
+      <div class="q-text">14. (เติมคำ <strong>because</strong> หรือ <strong>so</strong>): We were very tired, <input type="text" class="inline-input" name="q14" placeholder="because / so"> we went to bed early.</div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="fill" data-answer="because" data-exp="ประโยคหลัง 'it was my birthday' (เป็นวันเกิดของฉัน) เป็นสาเหตุ → พิมพ์ because">
+      <div class="q-text">15. (เติมคำ <strong>because</strong> หรือ <strong>so</strong>): I was happy <input type="text" class="inline-input" name="q15" placeholder="because / so"> it was my birthday.</div>
+      <div class="explanation"></div>
+    </div>
+
+    <!-- PART 4 -->
+    <h2 class="part-title">ตอนที่ 4: ตัวพิมพ์ใหญ่ &amp; เครื่องหมายวรรคตอน (ข้อ 16–20)</h2>
+    <p class="part-desc">เลือกประโยคหรือชื่อเรื่องที่เขียนถูกต้องที่สุด</p>
+
+    <div class="question-card" data-type="mcq" data-answer="B" data-exp="ชื่อคน (Tom) และชื่อประเทศ (Thailand) ต้องขึ้นต้นด้วยตัวพิมพ์ใหญ่เสมอ">
+      <div class="q-text">16. ข้อใดใช้ตัวพิมพ์ใหญ่ได้ <strong>ถูกต้อง</strong>?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q16" value="A"> A. tom lives in thailand.</label>
+        <label class="option"><input type="radio" name="q16" value="B"> B. Tom lives in Thailand.</label>
+        <label class="option"><input type="radio" name="q16" value="C"> C. Tom lives in thailand.</label>
+        <label class="option"><input type="radio" name="q16" value="D"> D. tom lives in Thailand.</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="C" data-exp="ประโยคคำถามที่ขึ้นต้นด้วย Where ต้องปิดท้ายด้วยเครื่องหมายคำถาม (?)">
+      <div class="q-text">17. ข้อใดใส่เครื่องหมายจบประโยคได้ <strong>ถูกต้อง</strong>?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q17" value="A"> A. Where is my book.</label>
+        <label class="option"><input type="radio" name="q17" value="B"> B. Where is my book!</label>
+        <label class="option"><input type="radio" name="q17" value="C"> C. Where is my book?</label>
+        <label class="option"><input type="radio" name="q17" value="D"> D. Where is my book,</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="A" data-exp="ประโยคอุทาน 'Wow' (ว้าว!) แสดงความตื่นเต้น ต้องใช้เครื่องหมายตกใจ (!)">
+      <div class="q-text">18. ข้อใดใส่เครื่องหมายตกใจได้ <strong>ถูกต้อง</strong>?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q18" value="A"> A. Wow! That cake looks yummy.</label>
+        <label class="option"><input type="radio" name="q18" value="B"> B. Wow? That cake looks yummy.</label>
+        <label class="option"><input type="radio" name="q18" value="C"> C. wow, That cake looks yummy.</label>
+        <label class="option"><input type="radio" name="q18" value="D"> D. Wow. That cake looks yummy?</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="D" data-exp="รายการผลไม้ 3 อย่าง ต้องใส่ลูกน้ำ (,) คั่นให้ครบ: apples, bananas, and oranges.">
+      <div class="q-text">19. ข้อใดใส่ลูกน้ำ (<code>,</code>) คั่นรายการได้ <strong>ถูกต้อง</strong>?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q19" value="A"> A. I buy, apples, bananas, and oranges.</label>
+        <label class="option"><input type="radio" name="q19" value="B"> B. I buy apples bananas and oranges.</label>
+        <label class="option"><input type="radio" name="q19" value="C"> C. I, buy apples bananas, and oranges.</label>
+        <label class="option"><input type="radio" name="q19" value="D"> D. I buy apples, bananas, and oranges.</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="question-card" data-type="mcq" data-answer="B" data-exp="ชื่อเรื่อง: คำแรกและคำสำคัญ (The, Cat, Hat) ใช้ตัวใหญ่ ส่วนคำสั้นตรงกลาง (in, the) ใช้ตัวเล็ก">
+      <div class="q-text">20. ชื่อเรื่อง (Title) ข้อใดเขียนตัวพิมพ์ใหญ่ได้ <strong>ถูกต้อง</strong>?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q20" value="A"> A. the cat in the hat</label>
+        <label class="option"><input type="radio" name="q20" value="B"> B. The Cat in the Hat</label>
+        <label class="option"><input type="radio" name="q20" value="C"> C. The Cat In The Hat</label>
+        <label class="option"><input type="radio" name="q20" value="D"> D. The cat in the hat</label>
+      </div>
+      <div class="explanation"></div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="action-btn" id="submit-btn" onclick="gradeQuiz()">✅ ส่งคำตอบและตรวจคะแนน (20 ข้อ)</button>
+      <button type="button" class="action-btn" id="reset-btn" onclick="resetQuiz()">🔄 ลองทำใหม่อีกครั้ง</button>
+    </div>
+  </form>
+</div>
+
+<script>
+  function gradeQuiz() {
+    const cards = document.querySelectorAll('.question-card');
+    let score = 0;
+
+    cards.forEach((card, index) => {
+      const qNum = index + 1;
+      const type = card.getAttribute('data-type');
+      const correctAns = card.getAttribute('data-answer');
+      const expText = card.getAttribute('data-exp');
+      const expBox = card.querySelector('.explanation');
+
+      card.classList.remove('is-correct', 'is-incorrect');
+      expBox.style.display = 'block';
+
+      if (type === 'mcq') {
+        const selected = card.querySelector(`input[name="q${qNum}"]:checked`);
+        if (selected && selected.value === correctAns) {
+          score++;
+          card.classList.add('is-correct');
+          expBox.innerHTML = `<strong style="color:#1F8A65;">🎉 ถูกต้องครับ!</strong> ${expText}`;
+        } else {
+          card.classList.add('is-incorrect');
+          const userAns = selected ? selected.value : 'ยังไม่ได้เลือก';
+          expBox.innerHTML = `<strong style="color:#C8443C;">💡 เฉลยคือข้อ ${correctAns}</strong> (คุณเลือก: ${userAns}) — ${expText}`;
+        }
+      } else if (type === 'fill') {
+        const input = card.querySelector(`input[name="q${qNum}"]`);
+        const userVal = input ? input.value.trim().toLowerCase() : '';
+        if (userVal === correctAns.toLowerCase()) {
+          score++;
+          card.classList.add('is-correct');
+          expBox.innerHTML = `<strong style="color:#1F8A65;">🎉 เก่งมาก ถูกต้องครับ!</strong> ${expText}`;
+        } else {
+          card.classList.add('is-incorrect');
+          expBox.innerHTML = `<strong style="color:#C8443C;">💡 เฉลยคือ "${correctAns}"</strong> (คุณพิมพ์: ${userVal || 'ว่าง'}) — ${expText}`;
+        }
+      }
+    });
+
+    const banner = document.getElementById('result-banner');
+    const scoreText = document.getElementById('score-text');
+    const feedback = document.getElementById('score-feedback');
+
+    banner.style.display = 'block';
+    scoreText.textContent = `คะแนนของคุณ: ${score} / 20 ข้อ`;
+
+    if (score >= 16) {
+      feedback.textContent = '🌟 เก่งมากๆ เลยครับ! เข้าใจพื้นฐานภาษาอังกฤษดีมาก สู้ต่อไปนะ!';
+      feedback.style.color = '#1F8A65';
+    } else if (score >= 10) {
+      feedback.textContent = '👍 ทำได้ดีเลยครับ! ลองอ่านเฉลยข้อที่ผิดอีกนิด รับรองรอบหน้าเต็มแน่นอน!';
+      feedback.style.color = '#2B82C9';
+    } else {
+      feedback.textContent = '💪 ไม่เป็นไรเลยครับ! ลองกลับไปอ่านใบสรุป 4 เรื่องสั้นๆ แล้วมาลองกดทำใหม่อีกครั้งนะ เก่งขึ้นแน่นอน!';
+      feedback.style.color = '#C2820A';
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function resetQuiz() {
+    document.getElementById('quiz-form').reset();
+    document.getElementById('result-banner').style.display = 'none';
+    document.querySelectorAll('.question-card').forEach(card => {
+      card.classList.remove('is-correct', 'is-incorrect');
+      card.querySelector('.explanation').style.display = 'none';
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
